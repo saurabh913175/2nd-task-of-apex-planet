@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>webpage</title>
+
+  <style>
+    /* ---------- Page Background ---------- */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ---------- Main Box ---------- */
+    .main-box {
+      width: 90%;
+      max-width: 1000px;
+      background: linear-gradient(135deg, #ffffff, #f1f2f6);
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      padding: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffeaa7;
+    }
+
+    /* ---------- Grid Layout ---------- */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      padding: 30px;
+    }
+
+    section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    /* ---------- Contact Form ---------- */
+    form input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+    }
+
+    form input:focus {
+      border-color: #6c5ce7;
+      outline: none;
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* ---------- To-Do List ---------- */
+    .todo {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .todo input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+    }
+
+    .todo button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #00b09b, #96c93d);
+      color: white;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    li button {
+      background: #e74c3c;
+      border: none;
+      padding: 6px 10px;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN BOX -->
+  <div class="main-box">
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#contact">Contact</a>
+      <a href="#todo">To-Do</a>
+    </nav>
+
+    <!-- Content -->
+    <div class="container">
+
+      <!-- Contact Form -->
+      <section id="contact">
+        <h2>Contact Form</h2>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your Name">
+          <input type="email" id="email" placeholder="Your Email">
+          <button type="submit">Submit</button>
+          <p class="error" id="errorMsg"></p>
+        </form>
+      </section>
+
+      <!-- To-Do List -->
+      <section id="todo">
+        <h2>To-Do List</h2>
+        <div class="todo">
+          <input type="text" id="taskInput" placeholder="Enter task">
+          <button onclick="addTask()">Add</button>
+        </div>
+        <ul id="taskList"></ul>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Form Validation
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (name === "" || email === "") {
+        errorMsg.textContent = "All fields are required";
+      } else if (!email.match(emailPattern)) {
+        errorMsg.textContent = "Invalid email format";
+      } else {
+        errorMsg.textContent = "";
+        alert("Form submitted successfully!");
+        this.reset();
+      }
+    });
+
+    // To-Do List
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `${taskText} <button onclick="this.parentElement.remove()">Delete</button>`;
+      document.getElementById("taskList").appendChild(li);
+
+      taskInput.value = "";
+    }
+  </script>
+
+</body>
+</html>
